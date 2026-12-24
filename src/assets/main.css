@@ -1,0 +1,76 @@
+@import url('https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;500;600;700;800&family=Tajawal:wght@500;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-gold: #C9A24B;
+    --color-gold-hover: #b8903c;
+    --color-wine: #6D2E46;
+    --color-paper: #FAF8F5;
+  }
+
+  html {
+    direction: rtl;
+    text-align: right;
+    font-family: 'Cairo', sans-serif;
+    font-size: 16px;
+    scroll-behavior: smooth;
+    background-color: #FAF8F5;
+  }
+
+  body {
+    @apply bg-paper text-charcoal dark:bg-ink-dark dark:text-paper;
+  }
+
+  /* تحديد النصوص بلون ذهبي ناعم دون كسر Tailwind */
+  ::selection {
+    background-color: rgba(201, 162, 75, 0.25);
+    color: inherit;
+  }
+}
+
+/* الوضع الليلي وخيارات الخطوط */
+.dark body {
+  @apply bg-ink-dark text-paper;
+}
+
+html.font-normal { font-size: 16px; }
+html.font-large { font-size: 18px; }
+html.font-xlarge { font-size: 20px; }
+
+/* شريط التمرير */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #f1ebd9;
+}
+.dark ::-webkit-scrollbar-track {
+  background: #181818;
+}
+::-webkit-scrollbar-thumb {
+  background: #C9A24B;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #b8903c;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeInUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
