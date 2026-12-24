@@ -1,36 +1,35 @@
-// const API_BASE = 'http://127.0.0.1:8000/api'
-const API_BASE = 'https://khottaback.onrender.com/api' // ضعي رابط موقعك هنا
-// baseURL: 'https://khottaback.onrender.com/api'
+// src/services/api.js
 
-function getToken() {
-  try {
-    const saved = JSON.parse(localStorage.getItem('horouf_user'))
-    return saved?.token || null
-  } catch {
-    return null
-  }
-}
+const BASE_URL = import.meta.env.VITE_API_URL || 'https://khottaback.onrender.com/api'
 
-export async function apiFetch(path, options = {}) {
-  const token = getToken()
-  const isFormData = options.body instanceof FormData
+export async function apiFetch(endpoint, options = {}) {
+  // جلب التوكن في حال كان المستخدم مسجل دخول
+  const token = JSON.parse(localStorage.getItem('horouf_user') || '{}')?.token
 
   const headers = {
     Accept: 'application/json',
-    ...(!isFormData && options.body ? { 'Content-Type': 'application/json' } : {}),
     ...(token ? { Authorization: `Bearer ${token}` } : {}),
     ...(options.headers || {})
   }
 
-  const res = await fetch(`${API_BASE}${path}`, {
+  // إذا لم يكن الطلب عبارة عن FormData نرسل هيدر JSON
+  if (options.body && !(options.body instanceof FormData)) {
+    headers['Content-Type'] = 'application/json'
+  }
+
+  // بناء الرابط الكامل
+  const cleanEndpoint = endpoint.startsWith('/') ? endpoint : `/${endpoint}`
+  const url = endpoint.startsWith('http') ? endpoint : `${BASE_URL}${cleanEndpoint}`
+
+  const response = await fetch(url, {
     ...options,
     headers
   })
 
-  const data = await res.json().catch(() => ({}))
+  const data = await response.json().catch(() => ({}))
 
-  if (!res.ok) {
-    throw new Error(data.message || 'حدث خطأ في الاتصال بالخادم')
+  if (!response.ok) {
+    throw new Error(data.message || 'حدث خطأ أثناء جلب البيانات')
   }
 
   return data
