@@ -3,8 +3,15 @@
 const BASE_URL = import.meta.env.VITE_API_URL || 'https://khottaback.onrender.com/api'
 
 export async function apiFetch(endpoint, options = {}) {
-  // جلب التوكن في حال كان المستخدم مسجل دخول
-  const token = JSON.parse(localStorage.getItem('horouf_user') || '{}')?.token
+  let token = null
+  try {
+    const saved = localStorage.getItem('horouf_user')
+    if (saved) {
+      token = JSON.parse(saved)?.token
+    }
+  } catch (e) {
+    token = null
+  }
 
   const headers = {
     Accept: 'application/json',
@@ -12,12 +19,10 @@ export async function apiFetch(endpoint, options = {}) {
     ...(options.headers || {})
   }
 
-  // إذا لم يكن الطلب عبارة عن FormData نرسل هيدر JSON
   if (options.body && !(options.body instanceof FormData)) {
     headers['Content-Type'] = 'application/json'
   }
 
-  // بناء الرابط الكامل
   const cleanEndpoint = endpoint.startsWith('/') ? endpoint : `/${endpoint}`
   const url = endpoint.startsWith('http') ? endpoint : `${BASE_URL}${cleanEndpoint}`
 
@@ -29,7 +34,7 @@ export async function apiFetch(endpoint, options = {}) {
   const data = await response.json().catch(() => ({}))
 
   if (!response.ok) {
-    throw new Error(data.message || 'حدث خطأ أثناء جلب البيانات')
+    throw new Error(data.message || 'حدث خطأ في الاتصال بالخادم')
   }
 
   return data
