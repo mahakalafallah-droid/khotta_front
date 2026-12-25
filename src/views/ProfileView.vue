@@ -59,13 +59,18 @@
           </h3>
 
           <div v-if="userPurchasedBooks.length > 0" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 gap-4">
-            <div v-for="b in userPurchasedBooks" :key="b.id" class="p-3 bg-sand/20 dark:bg-ink rounded-2xl border border-gold/20 shadow-xs text-center flex flex-col justify-between">
+           <div v-for="b in userPurchasedBooks" :key="b.id" class="p-3 bg-sand/20 dark:bg-ink rounded-2xl border border-gold/20 shadow-xs text-center flex flex-col justify-between">
               <div>
                 <img :src="b.cover" class="w-full aspect-[3/4] object-cover rounded-xl mb-2 shadow-xs" />
                 <h4 class="text-xs font-bold text-charcoal dark:text-paper truncate">{{ b.title }}</h4>
                 <p class="text-[10px] text-warmGray truncate mt-0.5">{{ b.author?.name || b.author }}</p>
               </div>
-              <span class="text-[10px] text-emerald font-bold block mt-2 bg-emerald/10 py-0.5 rounded-lg">✓ نسخة أصلية كاملة</span>
+              <button 
+                @click="$router.push(`/reader/${b.id}`)"
+                class="mt-2 w-full py-1.5 rounded-xl bg-emerald hover:bg-emerald/90 text-white text-xs font-bold shadow-xs transition flex items-center justify-center gap-1 cursor-pointer"
+              >
+                <span>📖</span> اقرأ الآن
+              </button>
             </div>
           </div>
           
@@ -88,7 +93,12 @@
                 <h4 class="text-xs font-bold text-charcoal dark:text-paper truncate">{{ b.title }}</h4>
                 <p class="text-[10px] text-warmGray truncate mt-0.5">{{ b.author?.name || b.author }}</p>
               </div>
-              <span class="text-[10px] text-wine font-bold block mt-2 bg-wine/10 py-0.5 rounded-lg">مستعار (نشط)</span>
+              <button 
+                @click="$router.push(`/reader/${b.id}`)"
+                class="mt-2 w-full py-1.5 rounded-xl bg-wine hover:bg-wine/90 text-white text-xs font-bold shadow-xs transition flex items-center justify-center gap-1 cursor-pointer"
+              >
+                <span>⏳</span> متابعة القراءة
+              </button>
             </div>
           </div>
           

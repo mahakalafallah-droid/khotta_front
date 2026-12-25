@@ -38,7 +38,9 @@
               </span>
             </div>
 
-            <div class="absolute inset-y-0 right-0 w-2.5 bg-gradient-to-l from-black/25 via-white/20 to-transparent pointer-events-none z-10"></div>
+            <div
+              class="absolute inset-y-0 right-0 w-2.5 bg-gradient-to-l from-black/25 via-white/20 to-transparent pointer-events-none z-10">
+            </div>
             <div class="book-shine z-10"></div>
 
             <span v-if="isPurchased"
@@ -80,6 +82,7 @@
       </div>
 
       <!-- أزرار الإجراءات -->
+      <!-- أزرار الإجراءات -->
       <div class="mt-4 pt-3 border-t border-gold/15 flex flex-col gap-2">
         <div class="grid grid-cols-2 gap-2">
           <button @click="openPreview = true"
@@ -92,19 +95,24 @@
             <span>⏳</span> استعارة
           </button>
 
-          <button v-else-if="isBorrowed" @click="openPreview = true"
-            class="py-2 px-3 rounded-xl bg-wine/15 text-wine text-xs font-bold flex items-center justify-center gap-1 cursor-pointer">
+          <button v-else-if="isBorrowed" @click="router.push(`/reader/${bookData.id}`)"
+            class="py-2 px-3 rounded-xl bg-wine/15 hover:bg-wine hover:text-white text-wine text-xs font-bold flex items-center justify-center gap-1 cursor-pointer transition">
             <span>📖</span> اقرأ الآن
           </button>
         </div>
 
         <div>
-          <button v-if="!isPurchased" @click="handleAddToCart"
+          <button v-if="!isPurchased && !isBorrowed" @click="handleAddToCart"
             class="w-full py-2.5 rounded-xl bg-gold hover:bg-gold-hover text-white text-xs font-bold shadow-md hover:shadow-gold/30 transition-all active:scale-98 flex items-center justify-center gap-2 cursor-pointer">
             <span>🛒</span> إضافة إلى السلة
           </button>
 
-          <button v-else @click="openPreview = true"
+          <button v-else-if="isBorrowed" @click="router.push(`/reader/${bookData.id}`)"
+            class="w-full py-2.5 rounded-xl bg-wine/15 hover:bg-wine hover:text-white text-wine text-xs font-bold flex items-center justify-center gap-1 cursor-pointer transition">
+            <span>📖</span> اقرأ الآن
+          </button>
+
+          <button v-else @click="router.push(`/reader/${bookData.id}`)"
             class="w-full py-2.5 rounded-xl bg-emerald hover:bg-emerald/90 text-white text-xs font-bold shadow-md transition-all active:scale-98 flex items-center justify-center gap-2 cursor-pointer">
             <span>📖</span> فتح الكتاب وقراءته
           </button>
@@ -118,12 +126,14 @@
       <div v-if="openDetails"
         class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-charcoal/70 backdrop-blur-sm animate-fade-up text-right"
         dir="rtl">
-        <div class="relative w-full max-w-lg bg-paper dark:bg-ink-dark rounded-3xl p-6 md:p-8 shadow-2xl border border-gold/30">
+        <div
+          class="relative w-full max-w-lg bg-paper dark:bg-ink-dark rounded-3xl p-6 md:p-8 shadow-2xl border border-gold/30">
           <button @click="openDetails = false"
             class="absolute top-5 left-5 text-warmGray hover:text-wine font-bold text-xl cursor-pointer">✕</button>
 
           <div class="flex gap-4 items-start">
-            <div class="w-28 aspect-[3/4] rounded-2xl overflow-hidden shadow-md bg-sand flex-shrink-0 border border-gold/30">
+            <div
+              class="w-28 aspect-[3/4] rounded-2xl overflow-hidden shadow-md bg-sand flex-shrink-0 border border-gold/30">
               <img v-if="bookData.cover" :src="bookData.cover" class="w-full h-full object-cover" />
               <div v-else class="w-full h-full flex items-center justify-center text-3xl">📖</div>
             </div>
@@ -167,16 +177,19 @@
       <div v-if="openPreview"
         class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-charcoal/80 backdrop-blur-md animate-fade-up text-right"
         dir="rtl">
-        <div class="relative w-full max-w-2xl bg-paper dark:bg-ink-dark rounded-3xl p-6 md:p-8 shadow-2xl border border-gold/30 max-h-[85vh] flex flex-col justify-between">
+        <div
+          class="relative w-full max-w-2xl bg-paper dark:bg-ink-dark rounded-3xl p-6 md:p-8 shadow-2xl border border-gold/30 max-h-[85vh] flex flex-col justify-between">
           <div class="flex items-center justify-between pb-4 border-b border-gold/20">
             <div>
               <span class="text-[10px] text-gold font-bold">قارئ عينة الكتاب 📖</span>
               <h4 class="text-lg font-bold font-title text-charcoal dark:text-paper">{{ bookData.title }}</h4>
             </div>
-            <button @click="openPreview = false" class="text-warmGray hover:text-wine font-bold text-xl cursor-pointer">✕</button>
+            <button @click="openPreview = false"
+              class="text-warmGray hover:text-wine font-bold text-xl cursor-pointer">✕</button>
           </div>
 
-          <div class="my-6 text-sm text-charcoal dark:text-paper/90 leading-loose space-y-4 overflow-y-auto px-3 font-body max-h-[50vh]">
+          <div
+            class="my-6 text-sm text-charcoal dark:text-paper/90 leading-loose space-y-4 overflow-y-auto px-3 font-body max-h-[50vh]">
             <p class="font-bold text-base text-gold font-title">مقتطف من الكتاب:</p>
             <p class="bg-sand/30 dark:bg-ink-cardDark p-5 rounded-2xl border-r-4 border-gold shadow-inner">
               {{ bookData.sampleText || bookData.summary }}
@@ -341,27 +354,33 @@ const handleDelete = async () => {
   transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: opacity, transform;
 }
+
 .scroll-book.is-hidden {
   opacity: 0;
   transform: translateY(35px) scale(0.96);
   pointer-events: none;
 }
+
 .scroll-book.is-visible {
   opacity: 1;
   transform: translateY(0) scale(1);
   pointer-events: auto;
 }
+
 .book-perspective {
   perspective: 900px;
 }
+
 .book-cover-3d {
   transform-style: preserve-3d;
   transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
 }
+
 .group:hover .book-cover-3d {
   transform: translateY(-5px) rotateY(8deg) scale(1.02);
   box-shadow: -8px 14px 24px rgba(0, 0, 0, 0.18);
 }
+
 .book-shine {
   position: absolute;
   inset: 0;
@@ -370,6 +389,7 @@ const handleDelete = async () => {
   transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
   pointer-events: none;
 }
+
 .group:hover .book-shine {
   transform: translateX(-130%);
 }

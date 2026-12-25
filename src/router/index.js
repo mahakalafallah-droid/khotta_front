@@ -7,10 +7,8 @@ import AuthView from '../views/AuthView.vue'
 import LibrarianView from '../views/LibrarianView.vue'
 import ManagerView from '../views/ManagerView.vue'
 import AdminView from '../views/AdminView.vue'
-
 import ProfileView from '../views/ProfileView.vue'
-
-
+import ReaderView from '../views/ReaderView.vue'
 
 const routes = [
   { path: '/', name: 'Home', component: HomeView },
@@ -18,11 +16,12 @@ const routes = [
   { path: '/kids', name: 'KidsCorner', component: KidsCornerView },
   { path: '/cart', name: 'Cart', component: CartView },
   { path: '/login', name: 'Login', component: AuthView },
-  { path: '/admin/books', name: 'AdminBooks', component: LibrarianView }, // صفحة جدول الكتب الخاصة بالمدير
+  { path: '/admin/books', name: 'AdminBooks', component: LibrarianView },
   { path: '/admin/librarian', name: 'Librarian', component: LibrarianView },
   { path: '/admin/manager', name: 'Manager', component: ManagerView },
   { path: '/admin/super', name: 'Admin', component: AdminView },
   { path: '/profile', name: 'Profile', component: ProfileView },
+  { path: '/reader/:id', name: 'Reader', component: ReaderView },
   { path: '/:pathMatch(.*)*', redirect: '/' }
 ]
 
@@ -33,6 +32,5 @@ const router = createRouter({
     return { top: 0, behavior: 'smooth' }
   }
 })
-
 
 export default router
