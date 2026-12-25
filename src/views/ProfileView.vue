@@ -22,8 +22,9 @@
         <!-- محفظة الرصيد الرقمية -->
         <div class="bg-sand/30 dark:bg-ink p-5 rounded-2xl border border-gold/20 text-center min-w-[240px]">
           <span class="text-xs text-warmGray block font-medium">رصيد المحفظة الرقمية:</span>
-          <span class="text-3xl font-bold text-emerald font-title block my-1">{{ Number(authStore.user?.balance ||
-            0).toFixed(2) }} ر.س</span>
+          <span class="text-3xl font-bold text-emerald font-title block my-1">
+            {{ Number(authStore.user?.balance || 0).toFixed(2) }} ر.س
+          </span>
           <button @click="chargeBalance"
             class="w-full mt-2 py-2 rounded-xl bg-gold hover:bg-gold-hover text-white text-xs font-bold transition shadow-sm cursor-pointer">
             💳 + شحن رصيد تجريبي (100 ر.س)
@@ -45,13 +46,12 @@
         </button>
       </div>
 
-      <!-- محتوى مكتبتي الحقيقي الدائم (المستقل عن الكتالوج) -->
+      <!-- محتوى مكتبتي -->
       <div v-if="activeTab === 'library'" class="space-y-8 animate-fade-up">
 
-        <!-- الكتب المشتراة -->
+        <!-- 1. الكتب المشتراة -->
         <div class="bg-white dark:bg-ink-cardDark p-6 rounded-3xl border border-sand dark:border-gray-800 shadow-sm">
-          <h3
-            class="text-base font-bold font-title text-charcoal dark:text-paper mb-4 flex items-center justify-between">
+          <h3 class="text-base font-bold font-title text-charcoal dark:text-paper mb-4 flex items-center justify-between">
             <span class="flex items-center gap-2"><span>📖</span> الكتب المملوكة لك في حسابك</span>
             <span class="text-xs text-gold font-bold">({{ userPurchasedBooks.length }} كتاب)</span>
           </h3>
@@ -65,8 +65,8 @@
                 <p class="text-[10px] text-warmGray truncate mt-0.5">{{ b.author?.name || b.author }}</p>
               </div>
               <button @click="$router.push(`/reader/${b.id}`)"
-                class="mt-2 w-full py-1.5 rounded-xl bg-emerald hover:bg-emerald/90 text-white text-xs font-bold shadow-xs transition flex items-center justify-center gap-1 cursor-pointer">
-                <span>📖</span> اقرأ الآن
+                class="mt-2.5 w-full py-2 rounded-xl bg-emerald hover:bg-emerald/90 text-white text-xs font-bold shadow-xs transition flex items-center justify-center cursor-pointer">
+                اقرأ الآن
               </button>
             </div>
           </div>
@@ -76,34 +76,36 @@
           </p>
         </div>
 
-        <!-- الكتب المستعارة -->
+        <!-- 2. الكتب المستعارة (أزرار جانبية متناسقة ونظيفة وبدون أيقونات) -->
         <div class="bg-white dark:bg-ink-cardDark p-6 rounded-3xl border border-sand dark:border-gray-800 shadow-sm">
-          <h3
-            class="text-base font-bold font-title text-charcoal dark:text-paper mb-4 flex items-center justify-between">
+          <h3 class="text-base font-bold font-title text-charcoal dark:text-paper mb-4 flex items-center justify-between">
             <span class="flex items-center gap-2"><span>⏳</span> الكتب المستعارة حالياً</span>
             <span class="text-xs text-wine font-bold">({{ userBorrowedBooks.length }} كتاب)</span>
           </h3>
 
           <div v-if="userBorrowedBooks.length > 0" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 gap-4">
-            <!-- في ملف src/views/ProfileView.vue عند الكتب المستعارة -->
-            <div v-for="b in userBorrowedBooks" :key="b.id"
-              class="p-3 bg-sand/20 dark:bg-ink rounded-2xl border border-wine/20 shadow-xs text-center flex flex-col justify-between">
+            <div v-for="item in userBorrowedBooks" :key="item.borrowingId"
+              class="p-3 bg-sand/20 dark:bg-ink rounded-2xl border border-wine/25 shadow-xs text-center flex flex-col justify-between">
               <div>
-                <img :src="b.cover" class="w-full aspect-[3/4] object-cover rounded-xl mb-2 shadow-xs" />
-                <h4 class="text-xs font-bold text-charcoal dark:text-paper truncate">{{ b.title }}</h4>
-                <p class="text-[10px] text-warmGray truncate mt-0.5">{{ b.author?.name || b.author }}</p>
+                <img :src="item.book.cover" class="w-full aspect-[3/4] object-cover rounded-xl mb-2 shadow-xs" />
+                <h4 class="text-xs font-bold text-charcoal dark:text-paper truncate">{{ item.book.title }}</h4>
+                <p class="text-[10px] text-warmGray truncate mt-0.5">{{ item.book.author?.name || item.book.author }}</p>
               </div>
 
-              <div class="mt-2 space-y-1.5">
-                <button @click="$router.push(`/reader/${b.id}`)"
-                  class="w-full py-1.5 rounded-xl bg-wine hover:bg-wine/90 text-white text-xs font-bold shadow-xs transition flex items-center justify-center gap-1 cursor-pointer">
-                  <span>📖</span> متابعة القراءة
+              <!-- أزرار بجانب بعض بنسب متوازنة ومريحة للعين وبدون أيقونات -->
+              <div class="mt-3 grid grid-cols-2 gap-1.5">
+                <button 
+                  @click="$router.push(`/reader/${item.book.id}`)"
+                  class="py-1.5 px-2 rounded-xl bg-wine hover:bg-wine/90 text-white text-[11px] font-bold shadow-xs transition text-center cursor-pointer"
+                >
+                  قراءة
                 </button>
 
-                <!-- زر إرجاع الكتاب المستعار -->
-                <button @click="returnBook(b.borrowing_id || b.id)"
-                  class="w-full py-1 rounded-xl bg-gray-200 dark:bg-gray-800 hover:bg-wine/10 hover:text-wine text-[11px] font-bold text-gray-600 dark:text-gray-300 transition cursor-pointer">
-                  🔄 إرجاع الكتاب للمكتبة
+                <button 
+                  @click="returnBook(item.borrowingId)"
+                  class="py-1.5 px-2 rounded-xl bg-gray-200 dark:bg-gray-800 hover:bg-wine/10 hover:text-wine text-[11px] font-bold text-charcoal dark:text-gray-200 transition text-center cursor-pointer border border-transparent hover:border-wine/30"
+                >
+                  إرجاع
                 </button>
               </div>
             </div>
@@ -137,7 +139,6 @@
               <input type="file" @change="onAvatarChange" accept="image/*"
                 class="w-full text-xs text-warmGray file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:bg-gold file:text-white file:font-bold cursor-pointer" />
             </div>
-
 
             <div class="pt-3 border-t border-sand">
               <p class="font-bold text-gold mb-2 text-xs">تغيير كلمة المرور (اتركها فارغة إن لم ترغب بالتغيير):</p>
@@ -179,7 +180,7 @@
 import { ref, onMounted } from 'vue'
 import { useAuthStore } from '@/stores/auth'
 import { apiFetch } from '@/services/api'
-import { alertSuccess, alertError } from '@/utils/alerts'
+import { alertSuccess, alertError, alertConfirm } from '@/utils/alerts'
 
 const authStore = useAuthStore()
 
@@ -197,7 +198,7 @@ const form = ref({
   password_confirmation: ''
 })
 
-// جلب مشتريات واستعارات المستخدم مباشرة من السيرفر (مستقلة تماماً عن صفحات الكتالوج)
+// جلب الكتب مع الحفاظ على معرّف الاستعارة الفعلي (borrowingId)
 const fetchUserLibrary = async () => {
   try {
     const [ordersRes, borrowingsRes] = await Promise.allSettled([
@@ -223,9 +224,13 @@ const fetchUserLibrary = async () => {
 
     if (borrowingsRes.status === 'fulfilled') {
       const borrows = borrowingsRes.value?.data || (Array.isArray(borrowingsRes.value) ? borrowingsRes.value : [])
+      // حفظ كل من معرّف الاستعارة الحقيقي وكائن الكتاب معاً
       userBorrowedBooks.value = borrows
         .filter(b => b.status === 'active' && b.book)
-        .map(b => b.book)
+        .map(b => ({
+          borrowingId: b.id,
+          book: b.book
+        }))
     }
   } catch { }
 }
@@ -273,7 +278,6 @@ async function saveProfile() {
       body: fd
     })
 
-    // تحديث آمن للبيانات في الـ Store وفي الـ localStorage
     if (typeof authStore.updateUserData === 'function') {
       authStore.updateUserData(res.user)
     } else if (res.user) {
@@ -294,15 +298,16 @@ async function saveProfile() {
   }
 }
 
+// دالة الإرجاع الصحيحة بنسبة 100%
 async function returnBook(borrowingId) {
-  const confirm = await alertConfirm('إرجاع الكتاب 🔄', 'هل تريد بالفعل إنهاء الاستعارة وإرجاع الكتاب إلى المكتبة؟')
+  const confirm = await alertConfirm('إرجاع الكتاب', 'هل ترغب في إنهاء الاستعارة وإعادة هذا الكتاب للمكتبة؟')
   if (confirm.isConfirmed) {
     try {
       await apiFetch(`/borrowings/${borrowingId}/return`, { method: 'POST' })
-      await alertSuccess('تم إرجاع الكتاب بنجاح!', 'أصبح بإمكانك الآن استعارة كتاب آخر.')
-      fetchUserLibrary() // تحديث القائمة
+      await alertSuccess('تم الإرجاع بنجاح!', 'تمت إعادة الكتاب إلى رصيد المكتبة وأصبح بإمكانك استعارة عنوان جديد.')
+      fetchUserLibrary()
     } catch (e) {
-      alertError('خطأ', e.message || 'تعذر إرجاع الكتاب')
+      alertError('تعذر الإرجاع', e.message || 'حدث خطأ أثناء محاولة إرجاع الكتاب.')
     }
   }
 }
